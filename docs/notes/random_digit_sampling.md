@@ -230,3 +230,83 @@ At \(w=b=0\), with \(y=x\), these become \(-x^2\) and \(-x\). For a nonzero inpu
 By contrast, a multi-layer network initialized entirely at zero can have blocked gradients through zero downstream weight matrices, or symmetry between identical hidden neurons. For ReLU at preactivation zero, the usual zero derivative convention can also block learning. Zero biases with appropriately nonidentical, scaled initial weights are often reasonable. An individual zero weight is not itself proof of a vanishing gradient; a small gradient at a genuine minimum differs from gradients attenuated through depth. There is no general need to exclude zero from a uniform integer sampler. If a later architecture needs nonzero initial weights, define that different distribution explicitly rather than silently modifying this one.
 
 The optional tutorial can teach this distinction. Actual priority: carry out the first one-neuron identity experiment, and revisit the unresolved gate details only if useful later.
+
+## 9. December 24 follow-up: distinguish restart destinations, digit strings, and symmetry
+
+### Historical provenance refinement
+
+Dave recalls originally choosing a row beginning with a nonzero digit followed by two zeros, possibly consuming the first digit for another purpose or deliberately skipping it to initialize both parameters at zero. The November photograph and the book-layout digit PDF both visibly begin row 00000 with `10097`, consistent with that recollection. It is unconfirmed that row 00000 was the original chosen row or what the first digit controlled. The November printout displays the digital document's viewer chrome; do not infer that its digits differ from the book just because its presentation differs. On December 24 the deliberately selected book-layout row 00031 begins `00549` and is distinct from this historical recollection.
+
+### Explicit control-flow comparison for the selector-zero branch
+
+The ordinary remainder-zero branch in section 3 means **consume and discard one next row-7 magnitude digit, then jump to START**, not return zero. For selector 0, retain the earlier interpretation: a row-6 digit 0–3 returns zero via the special gate; a digit 4–9 triggers a row-0 parity check. An even row-0 digit restarts immediately. The odd case is ambiguous. Possible choices to compare, not a declaration of Dave's original intent:
+
+| Version | After selector 0, row-6 digit 4–9, row-0 digit odd |
+| --- | --- |
+| A — original fall-through | Go to the ordinary remainder-zero branch: discard one row-7 digit, then START. |
+| B — direct restart | START immediately; do not consume an extra row-7 digit. |
+| C — extra selector skip | Discard one additional row-2 digit, then START (no additional row-7 digit). |
+
+All three read a fresh selector at START. They have the same ideal accepted-value probabilities if the consumed digits are independent and uniformly distributed, because every one of these paths is a restart, not a return. They may produce different reproducible sequences on a fixed table, consume different quantities of each row, and cause different exhaustion behavior. If Dave meant to retain the selector or move to a different branch rather than restart, the model must be analyzed again.
+
+~~~mermaid
+flowchart TD
+    A[START: consume next row-2 digit] --> B{Selector is zero?}
+    B -->|Yes| C[Consume row-6 digit]
+    C --> D{0 through 3?}
+    D -->|Yes| Z[Return zero via special gate]
+    D -->|No| E[Consume row-0 digit]
+    E --> F{Even?}
+    F -->|Yes| A
+    F -->|No: choose variant| V{Restart variant}
+    V -->|A: fall through| R[Discard next row-7 digit]
+    V -->|B: direct restart| A
+    V -->|C: extra selector skip| S[Discard next row-2 digit]
+    S --> A
+    R --> A
+    B -->|No| M{Selector mod 3}
+    M -->|0| R
+    M -->|1| N[Consume one row-7 digit]
+    M -->|2| P[Consume two row-7 digits]
+    N --> T{Magnitude valid?}
+    P --> T
+    T -->|Reject| A
+    T -->|Accept nonzero| H[Consume row-5 sign digit]
+    H --> W[Return signed nonzero integer]
+~~~
+
+For the clarified sole-zero-exit version, reject zero from the one-digit branch and reject 00–09 from the two-digit branch if true two-digit magnitudes are intended. In the original section 3 interpretation, 0 and 00 were accepted as magnitudes as well, so the additional zero exits are deliberately not shown in this clarified chart. If nonzero leading-zero strings such as 01 are allowed, they return small nonzero magnitudes and alter their frequency.
+
+Under the original special zero gate of success probability \(q=0.4\) conditional on selector 0, the distributions depend on which magnitudes are accepted, **not** which of the three pure restart destinations is selected:
+
+| Magnitude handling | \(P(0)\) | \(P(\text{specific signed }1\text{–}9)\) | \(P(\text{specific signed }10\text{–}99)\) |
+| --- | ---: | ---: | ---: |
+| Original: accept 0 and 00 and nonzero leading zeros | 0.073/0.64 | 0.0165/0.64 | 0.0015/0.64 |
+| Only special zero gate; still accept 01–09 from two-digit stream | 0.04/0.607 | 0.0165/0.607 | 0.0015/0.607 |
+| Only special zero gate; true one- and two-digit magnitudes | 0.04/0.58 | 0.015/0.58 | 0.0015/0.58 |
+
+An alternate zero gate that changes acceptance rather than merely stream consumption: after selector 0, require row-6 digit 7–9 (probability 0.30, near one-third), then require a fresh row-0 digit even (probability 0.50). If either fails, restart; if both pass, go to the sole zero-return state. This gives \(q=0.15\), so the per-attempt mass of zero is 0.015, matching an individual signed nonzero single-digit result when genuine digit lengths are enforced. This provides a concrete potential purpose for the row-0 parity digit, not a historical claim. The two-digit individual results are still ten times less probable than the one-digit individual results until the branch correction from section 8 is applied. If the goal were equal probability of zero and each **unsigned** single-digit magnitude, the target gate would instead be \(q=0.3\), since a nonzero magnitude has two possible signs. Dave recalls a one-third or two-tenths factor, but its intended location is not yet known.
+
+### Fixed-width digit strings: why leading zero does not change probability
+
+For ideal independent digits, any *specified* \(n\)-digit string has probability \(10^{-n}\). Thus 00, 01 and 21 each have probability 1/100; 001 and 345 each have probability 1/1000. The event “first two digits are zero, any third digit” has probability 1/100, but specifying that the third digit is 1 contributes another factor 1/10. A group of many strings is a different event from one specified string. In a fixed two-digit magnitude representation, 01 is the unique representation of 1, not a less-probable formation. The earlier variable-length algorithm assigned overlapping ways to produce some magnitudes; fixed-width sampling avoids that multiplicity. Adding a balanced independent sign gives 200 equiprobable pairs, and exactly one zero pair is rejected as in section 4; all 199 accepted integer values are equiprobable.
+
+### Symmetry breaking teaching note
+
+For the initial single affine neuron the zero-initialization result in section 8 still holds. For a two-hidden-neuron network with scalar output
+
+\[
+\hat y=v_1g(w_1x+b_1)+v_2g(w_2x+b_2)+c,
+\]
+
+and half squared error, let \(r=\hat y-y\). Then
+
+\[
+\frac{\partial\ell}{\partial v_j}=r\,g(w_jx+b_j),\quad
+\frac{\partial\ell}{\partial w_j}=r\,v_j\,g'(w_jx+b_j)x,\quad
+\frac{\partial\ell}{\partial b_j}=r\,v_j\,g'(w_jx+b_j).
+\]
+
+If both neurons start with equal incoming weights, biases **and** corresponding outgoing weights, their activations and gradients match. Identical deterministic update rules preserve that symmetry, leaving redundant hidden units instead of learning different features. Merely identical incoming parameters are insufficient to guarantee equal incoming gradients if downstream weights differ. All-zero initialization in many layered architectures also blocks error propagation; with output bias trainable its gradient may remain nonzero even when hidden gradients are zero. Random or otherwise suitably distinct, scaled weights break this symmetry; initial biases may still be zero. A pedagogical slide/optional exercise contrasting the single-neuron zero start with two identical hidden neurons would demonstrate understanding without requiring the first exercise to expand into a larger network.
+
+Keep this as teaching/provenance material, not as an additional requirement for the initial hand calculation.
