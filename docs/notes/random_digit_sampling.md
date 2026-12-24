@@ -310,3 +310,8 @@ and half squared error, let \(r=\hat y-y\). Then
 If both neurons start with equal incoming weights, biases **and** corresponding outgoing weights, their activations and gradients match. Identical deterministic update rules preserve that symmetry, leaving redundant hidden units instead of learning different features. Merely identical incoming parameters are insufficient to guarantee equal incoming gradients if downstream weights differ. All-zero initialization in many layered architectures also blocks error propagation; with output bias trainable its gradient may remain nonzero even when hidden gradients are zero. Random or otherwise suitably distinct, scaled weights break this symmetry; initial biases may still be zero. A pedagogical slide/optional exercise contrasting the single-neuron zero start with two identical hidden neurons would demonstrate understanding without requiring the first exercise to expand into a larger network.
 
 Keep this as teaching/provenance material, not as an additional requirement for the initial hand calculation.
+
+
+## 10. Confirmed purpose of the row-0 check and first-run choices
+
+Dave confirmed that the odd/even row-0 check was intended to balance the special zero-return probability against individual signed single-digit outcomes, as discussed in section 9. This confirms the purpose, not every historical threshold or control-flow detail. The separate [first hand-worked experiment notes](first_training_experiment.md) now record his confirmed identity activation, half-squared-error loss, deliberately chosen initial learning rate of 1 (rather than the historical 0.01), and provisional per-example-update preference. No numerical training results are asserted.
