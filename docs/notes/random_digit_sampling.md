@@ -174,3 +174,59 @@ Dave's rule: cross out every digit consumed, whether used for an accepted value 
 - Dave identified a future sampling-theory course as an interest, not a current prerequisite.
 
 **Q&R / lean-to decision:** document the runway; then fly. Do not turn these notes into an additional implementation requirement before completing the first hand-worked training run.
+
+## 8. December 24 follow-up: one explicit zero-return state
+
+Dave clarified that the December integer sampler was a spontaneous illustrative exploration of old-style sampling, not the carefully considered November protocol. He intentionally located the RAND edition and its errata after encountering a discussion of random-number tables/errata in a mathematics or physics reference (exact book not yet recalled). Retain this as provenance and pedagogical motivation. He would like the eventual tutorial to offer optional sampling-theory depth, rather than require it before training a network.
+
+In particular, Dave intended **one and only one reachable program state that returns zero**: a special selector-zero branch, potentially after many restarts. All ordinary one- and two-digit magnitude branches must reject zero. He recalled a subsequent threshold possibly involving a digit greater than two, but has not confirmed the exact nested tests. The previous section 3 distribution remains correct for its explicitly stated leading-zero/zero-return interpretation, not for this clarified intent.
+
+### Tentative reconstruction with an unspecified zero gate
+
+- Consume fresh selector \(d\) from row 2.
+- If \(d=0\), enter the special zero gate. Return zero if it succeeds; otherwise restart (including any intentionally discarded digits specified by the final rule).
+- If \(d\in\{3,6,9\}\), consume/discard one digit from row 7 and restart.
+- If \(d\bmod3=1\), draw one digit from row 7; reject zero and restart.
+- If \(d\bmod3=2\), draw two digits from row 7; reject 00–09 and restart, so this branch produces genuinely two-digit magnitudes only.
+- For each accepted nonzero magnitude, consume a fresh sign digit from row 5 (0–4 negative, 5–9 positive).
+- The special zero gate is the sole return-zero location.
+
+Let \(q\) be the probability that the zero gate succeeds conditional on the literal selector digit 0. Under the independent uniform digit model (one fresh attempt after each restart), before optional correction of the branch frequencies,
+
+\[
+\begin{aligned}
+P(\text{return }0\text{ on one attempt}) &= 0.1q,\\
+P(\text{return a particular signed one-digit integer}) &= 0.3(0.1)(0.5)=0.015,\\
+P(\text{return a particular signed two-digit integer}) &= 0.3(0.01)(0.5)=0.0015,\\
+P(\text{return any result}) &=0.54+0.1q.
+\end{aligned}
+\]
+
+Divide each per-attempt outcome probability by \(0.54+0.1q\) to obtain probabilities among accepted results. The per-value one-digit/two-digit ratio is now exactly 10, independent of \(q\). Setting \(q=0.15\) would match zero to each signed one-digit result, while \(q=0.015\) matches zero to each signed two-digit result. No setting of \(q\) alone makes the full range uniform. For example, if a gate consisted solely of the condition \(d_6>2\), its success probability would be 0.7; that is an illustration, not a claim about Dave's final rule.
+
+### Optional exact-uniform version preserving the multi-row modulo/loop idea
+
+One new construction by kamMA, *not* attributed to Dave's original unspecified gate:
+
+- Keep the tentative reconstruction above. On the one-digit branch, require an additional fresh digit from row 6 to equal zero (accept that branch at rate \(1/10\)); otherwise restart.
+- For the selector-zero gate, take a fresh row-6 digit, requiring 7–9; then a fresh row-0 digit, requiring 0; then another fresh row-0 digit, requiring even parity. Only when all three tests pass return zero. Otherwise restart.
+- Keep the two-digit branch unchanged (reject 00–09), and the balanced nonzero sign choice unchanged. Mark all consumed digits; do not return zero from any other state.
+
+The success probability \(q=(3/10)(1/10)(1/2)=0.015\). The extra thinning makes each signed one-digit candidate have per-attempt probability \(0.015/10=0.0015\), equal to each signed two-digit candidate and the explicit zero return \(0.1q=0.0015\). The acceptance probability is \(199(0.0015)=0.2985\), and every returned integer has probability \(1/199\); expected attempts are about 3.35. This is an explanatory example of rejection sampling, not a recommendation to use the more elaborate method in the first training run.
+
+For efficiency, section 4 remains the preferable paper sampler: read a uniform two-digit magnitude, read one sign digit, and route the magnitude 00 to a dedicated zero gate. One sign outcome returns zero, the other restarts. Only the nonzero branch returns a signed nonzero value. This is an explicit single zero-return state, with the same 99.5% acceptance probability and exactly uniform accepted distribution.
+
+### Do we need to forbid zero in neural-network initialization?
+
+No. The desired distribution and the trainability of a particular architecture are different questions. For the initial one-neuron identity problem, \(\hat y=wx+b\) and \(\ell=\tfrac12(\hat y-y)^2\) give
+
+\[
+\frac{\partial \ell}{\partial w}=(wx+b-y)x,\qquad
+\frac{\partial \ell}{\partial b}=wx+b-y.
+\]
+
+At \(w=b=0\), with \(y=x\), these become \(-x^2\) and \(-x\). For a nonzero input the weight gradient is nonzero. Zero initialization does not prevent learning here. This symbolic analysis does not carry out Dave's actual numerical update.
+
+By contrast, a multi-layer network initialized entirely at zero can have blocked gradients through zero downstream weight matrices, or symmetry between identical hidden neurons. For ReLU at preactivation zero, the usual zero derivative convention can also block learning. Zero biases with appropriately nonidentical, scaled initial weights are often reasonable. An individual zero weight is not itself proof of a vanishing gradient; a small gradient at a genuine minimum differs from gradients attenuated through depth. There is no general need to exclude zero from a uniform integer sampler. If a later architecture needs nonzero initial weights, define that different distribution explicitly rather than silently modifying this one.
+
+The optional tutorial can teach this distinction. Actual priority: carry out the first one-neuron identity experiment, and revisit the unresolved gate details only if useful later.
