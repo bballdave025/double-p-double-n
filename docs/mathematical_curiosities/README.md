@@ -54,3 +54,11 @@ while walking Thor. The mathematical content has been cleanly re-typeset
 rather than committing screenshots of the phone interface and chat composer.
 The original screenshots remain source material; no numerical backward pass
 is performed here.
+
+## Optional mathematical-physics excursions
+
+- [From Softplus to the Dirac delta](softplus_to_dirac_delta.md) — Dave's independent smooth-ReLU exploration, uniform approximation, Heaviside, delta sequences, wave packets, and saturation.
+- [The sigmoid in physics and Fourier space](sigmoid_in_physics.md) — hyperbolic functions, logistic ODE, Boltzmann and Fermi–Dirac weights, paramagnetism, softmax, Fourier transform and numerical stability.
+- [Vectors, covectors, and the neuron in bra–ket notation](vectors_covectors_and_bra_ket.md) — duality, geometric versus computational tensors, Dirac notation and the forward/reverse differentiation distinction.
+
+All three notes preserve the December 26, 2026 discussion as optional excursions, not prerequisites or worked solutions for the current physical experiment.
