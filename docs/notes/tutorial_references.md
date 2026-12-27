@@ -134,3 +134,17 @@ are no longer reachable. Distinguish sources used by Dave in 2024 from resources
 added in 2026, and mark unverified leads before using them in a published lesson.
 No worked gradients or numerical parameter updates are included here; Dave
 is completing the current backpropagation exercise himself.
+
+## Verified Wayback replays
+
+| Reference | Replay and UTC timestamp |
+| --- | --- |
+| Nielsen | [Replay](https://web.archive.org/web/20261227062721/https://neuralnetworksanddeeplearning.com/) · 20261227062721 |
+| Osajima forward propagation | [Replay](https://web.archive.org/web/20261227062900/https://www.jasonosajima.com/forwardprop) · 20261227062900 |
+| Osajima backpropagation | [Replay](https://web.archive.org/web/20261227062802/https://www.jasonosajima.com/backprop) · 20261227062802 |
+| Mazur | [Replay](https://web.archive.org/web/20261227062902/https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/) · 20261227062902 |
+| LibreTexts | [Replay](https://web.archive.org/web/20261227062825/https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions) · 20261227062825 |
+| LibreTexts, historical | [Replay](https://web.archive.org/web/20240515100259/https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions) · 20240515100259 |
+| Wikipedia Chain rule, historical | [Replay](https://web.archive.org/web/20240604003510/https://en.wikipedia.org/wiki/Chain_rule) · 20240604003510 |
+
+See the [archive queue](wayback_archive_queue.md#archive-results--checked-december-26-2026-mountain-time) for original notebook URLs, redirect details, and pending Wikipedia captures.
