@@ -40,6 +40,31 @@ A deliberately large step may overshoot or diverge; that is gradient-descent ins
 - Saturated sigmoid/tanh units have small activation derivatives; negative-preactivation ordinary ReLU has exactly zero derivative, and implementations typically choose zero at its kink. A near-zero activation value is not itself the same as a near-zero derivative. Bias zero alone does not imply saturation.
 - A permanent zero used to excise a connection is different from zero initialization: freeze/mask it across all updates. For instance, reuse a 3-input/4-neuron physical sheet for 2-input/3-neuron activity by masking the last input column and last neuron row of the 4-by-3 weight matrix, leaving 6 active connection weights and 3 active biases. Freeze inactive biases and outgoing connections too; explicitly mask the inactive neuron's activation if required (sigmoid at zero is 0.5, for example). With physical sheets use a conspicuous zero plus fixed/masked annotation, rather than new drawings. Active parameters must remain free to learn, including if any start at zero.
 
+### Optional mathematical-physics excursion: sigmoid, step, and Dirac delta
+
+Dave requested that we retain this connection for the eventual tutorial (2026-12-26).
+
+The logistic sigmoid can be written equivalently as
+\[
+\sigma(z)=\frac{1}{1+e^{-z}}=\frac{e^z}{1+e^z}.
+\]
+Introducing a positive steepness parameter \(k\), define \(\sigma_k(z)=\sigma(kz)\). As \(k\to\infty\), this converges pointwise to the symmetric Heaviside step: zero for \(z<0\), one-half at zero, and one for \(z>0\). Other step conventions choose zero or one at the origin; the symmetric choice satisfies \(H(z)+H(-z)=1\) everywhere. For a binary threshold lesson we can choose \(H(0)=1\) explicitly, without implying it is universal.
+
+The derivative is
+\[
+\sigma_k'(z)=k\sigma_k(z)(1-\sigma_k(z))
+=\frac{k}{4}\operatorname{sech}^2(kz/2).
+\]
+Its integral over the real line is one, its peak at zero is \(k/4\), and its mass concentrates at zero as \(k\to\infty\). Thus
+\[
+\sigma_k'\xrightarrow{\mathcal D'}\delta,
+\qquad
+\lim_{k\to\infty}\int_{\mathbb R}\sigma_k'(z)\varphi(z)\,dz=\varphi(0)
+\]
+for every smooth compactly supported test function \(\varphi\). This is distributional convergence, not pointwise convergence to an ordinary function. For finite \(k\), sigmoid derivatives become small far from the transition (saturation); the hard step itself has zero ordinary derivative away from zero and is not differentiable there. The Dirac delta is its distributional derivative, not an ordinary gradient for backpropagation.
+
+Keep this as an optional tutorial extension, not a prerequisite for the first run.
+
 ### Proposed future exercises (not committed requirements)
 
 1. One-neuron copy-input regression and other affine targets.
