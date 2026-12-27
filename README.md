@@ -33,7 +33,7 @@ An additional **neuron-engulfing-bias** illustration shows a rectangular bias pa
 
 The working convention for the signed prediction error is **prediction minus target**, \(r=\hat y-y\). This is convenient when manually differentiating a half-squared-error loss. The loss and the cost are separate concepts; the cost \(J\) usually aggregates losses over examples.
 
-Layer indices are written below, for example \(a_{(L)}\) for the final layer's activation, leaving superscript space available for component indices. Further standard-ML and Einstein-index conventions remain subjects for development.
+Layer indices are written below, for example \(a_{(L)}\) for the final layer's activation, leaving superscript space available for component indices. The working Einstein-index convention is documented in the [first training experiment notes](docs/notes/first_training_experiment.md#ppnn-component-indices-layer-labels-and-parameter-space).
 
 ## Network architectures
 
@@ -84,6 +84,9 @@ The repository is intended to become a more accessible home for reviewed documen
 ## Documentation
 
 - [Context documents and continuation instructions](docs/context_documents/README.md) — how to preserve the project state across work sessions.
+- [Figuring out forward propagation, mathematically](docs/notes/figuring_out_forward_propagation_mathematically.md) — the first hand-worked forward pass through the physical one-neuron network.
+- [First training experiment and notation](docs/notes/first_training_experiment.md) — the experimental setup, notation, and optional teaching extensions.
+- [RAND random-digit sampling](docs/notes/random_digit_sampling.md) — historical procedures and mathematical exploration of sampling.
 - Future context documents will record decisions, source provenance, unresolved questions, and immediate next steps.
 
 ## Current priorities
