@@ -34,11 +34,11 @@ open until an actual replay has been verified.
 
 | Done | Source and notebook location | Live capture target | Wayback |
 | --- | --- | --- | --- |
-| [ ] | Michael Nielsen, *Neural Networks and Deep Learning*, Part 01 p.7 (citation p.8); also Part 02 p.5 | <https://neuralnetworksanddeeplearning.com/> | [Save Page Now](https://web.archive.org/save/https://neuralnetworksanddeeplearning.com/) · [Capture calendar](https://web.archive.org/web/*/https://neuralnetworksanddeeplearning.com/) |
-| [ ] | Jason Osajima, forward propagation, Part 02 p.6 (overall p.27, 2024-06-23) | <https://www.jasonosajima.com/forwardprop> | [Save Page Now](https://web.archive.org/save/https://www.jasonosajima.com/forwardprop) · [Capture calendar](https://web.archive.org/web/*/https://www.jasonosajima.com/forwardprop) |
-| [ ] | Jason Osajima, backpropagation, Part 02 p.6 (overall p.27, 2024-06-23) | <https://www.jasonosajima.com/backprop> | [Save Page Now](https://web.archive.org/save/https://www.jasonosajima.com/backprop) · [Capture calendar](https://web.archive.org/web/*/https://www.jasonosajima.com/backprop) |
-| [ ] | Matt Mazur, A Step by Step Backpropagation Example, Part 02 p.19 (overall p.40, 2024-06-25) | <https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/> | [Save Page Now](https://web.archive.org/save/https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/) · [Capture calendar](https://web.archive.org/web/*/https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/) |
-| [ ] | LibreTexts/OpenStax, 14.5 The Chain Rule for Multivariable Functions, Part 02 p.22 (overall p.43, 2024-06-26) | <https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions> | [Save Page Now](https://web.archive.org/save/https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions) · [Capture calendar](https://web.archive.org/web/*/https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions) |
+| [x] | Michael Nielsen, *Neural Networks and Deep Learning*, Part 01 p.7 (citation p.8); also Part 02 p.5 | <https://neuralnetworksanddeeplearning.com/> | [Save Page Now](https://web.archive.org/save/https://neuralnetworksanddeeplearning.com/) · [Capture calendar](https://web.archive.org/web/*/https://neuralnetworksanddeeplearning.com/) |
+| [x] | Jason Osajima, forward propagation, Part 02 p.6 (overall p.27, 2024-06-23) | <https://www.jasonosajima.com/forwardprop> | [Save Page Now](https://web.archive.org/save/https://www.jasonosajima.com/forwardprop) · [Capture calendar](https://web.archive.org/web/*/https://www.jasonosajima.com/forwardprop) |
+| [x] | Jason Osajima, backpropagation, Part 02 p.6 (overall p.27, 2024-06-23) | <https://www.jasonosajima.com/backprop> | [Save Page Now](https://web.archive.org/save/https://www.jasonosajima.com/backprop) · [Capture calendar](https://web.archive.org/web/*/https://www.jasonosajima.com/backprop) |
+| [x] | Matt Mazur, A Step by Step Backpropagation Example, Part 02 p.19 (overall p.40, 2024-06-25) | <https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/> | [Save Page Now](https://web.archive.org/save/https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/) · [Capture calendar](https://web.archive.org/web/*/https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/) |
+| [x] | LibreTexts/OpenStax, 14.5 The Chain Rule for Multivariable Functions, Part 02 p.22 (overall p.43, 2024-06-26) | <https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions> | [Save Page Now](https://web.archive.org/save/https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions) · [Capture calendar](https://web.archive.org/web/*/https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions) |
 | [ ] | Wikipedia, Chain rule, Part 02 p.24 (overall p.45, 2024-06-26) | <https://en.wikipedia.org/wiki/Chain_rule> | [Save Page Now](https://web.archive.org/save/https://en.wikipedia.org/wiki/Chain_rule) · [Capture calendar](https://web.archive.org/web/*/https://en.wikipedia.org/wiki/Chain_rule) |
 
 ## Exact written addresses and historical archive trail
@@ -86,6 +86,30 @@ and [Real Statistics training a neural network](https://real-statistics.com/neur
 These are not counted in the six explicit notebook pages. Minsky is named
 in Part 02 p.5 without a specific title or URL; do not assume a particular
 book was cited.
+
+## Archive results — checked December 26, 2026 (Mountain time)
+
+Wayback timestamps below are UTC. The five new pages replayed with the expected content. Some equations appeared as TeX source in the browser, and full asset fidelity was not verified.
+
+| Reference | Replay and UTC timestamp |
+| --- | --- |
+| Nielsen | [Replay](https://web.archive.org/web/20261227062721/https://neuralnetworksanddeeplearning.com/) · 20261227062721 |
+| Osajima forward propagation | [Replay](https://web.archive.org/web/20261227062900/https://www.jasonosajima.com/forwardprop) · 20261227062900 |
+| Osajima backpropagation | [Replay](https://web.archive.org/web/20261227062802/https://www.jasonosajima.com/backprop) · 20261227062802 |
+| Mazur | [Replay](https://web.archive.org/web/20261227062902/https://mattmazur.com/2015/03/17/a-step-by-step-backpropagation-example/) · 20261227062902 |
+| LibreTexts | [Replay](https://web.archive.org/web/20261227062825/https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions) · 20261227062825 |
+| Wikipedia Chain rule | Pending · Wayback paused crawling the Wikipedia host |
+| Wikipedia Taylor’s theorem | Pending · Wayback paused crawling the Wikipedia host |
+| Wikipedia Big O notation | Pending · Wayback paused crawling the Wikipedia host |
+
+### Historical replay checks
+
+| Notebook timestamp (UTC) | Observed outcome |
+| --- | --- |
+| 20240623234736 | [Original forward-propagation URL](https://web.archive.org/web/20240623234736/https://jasoniwojima.com/forwardprop) returned Wayback’s “has not archived that URL” message. |
+| 20240623234753 | [Original backpropagation URL](https://web.archive.org/web/20240623234753/https://jasoniwojima.com/backprop) returned the same message. |
+| 20240515100259 | [LibreTexts replay](https://web.archive.org/web/20240515100259/https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions) loaded the expected chapter at the recorded timestamp. |
+| 20240604171240 | [Recorded Wikipedia URL](https://web.archive.org/web/20240604171240/https://en.wikipedia.org/wiki/Chain_rule) redirected to a working [Chain rule replay](https://web.archive.org/web/20240604003510/https://en.wikipedia.org/wiki/Chain_rule) at 20240604003510 UTC. |
 
 ## Handoff — archival procedure
 
