@@ -1,7 +1,7 @@
 # First hand-worked PPNN experiment: identity regression
 
-**Checkpoint:** 2026-12-24 (Mountain Time)  
-**Status:** Design choices confirmed; training results not yet recorded.
+**Checkpoint:** 2026-12-26 (Mountain Time)  
+**Status:** First hand-worked forward pass documented; backpropagation and parameter updates pending. See [Figuring out forward propagation, mathematically](figuring_out_forward_propagation_mathematically.md).
 
 ## First-run choices
 
@@ -9,7 +9,7 @@
 - Task: copy the input, \(y=x\).
 - Preactivation: \(z=wx+b\); activation \(g(z)=z\). Dave plans to retain identity activations initially, and introduce nonlinear activations by the XOR experiment (or when an earlier exploratory failure motivates them).
 - Initialization: \(w=b=0\), from deliberately selected book-table RAND row 00031. See [random-digit sampling notes](random_digit_sampling.md) for historical provenance and the optional sampling-theory excursion.
-- Per-example loss: \(\ell^i=\tfrac12(\hat y^i-y^i)^2\); cost \(J=\frac1m\sum_i\ell^i\). Residual convention: prediction minus target.
+- Per-example loss: \(\ell[s]=\tfrac12(\hat y[s]-y[s])^2\); cost \(J=\frac1m\sum_s\ell[s]\). Residual convention: prediction minus target.
 - Initial learning rate: **\(\eta=1\)**, deliberately chosen by Dave for pedagogical simplicity. This replaces the historical \(\eta=0.01\) as the initial choice for this experiment, not as a general recommendation.
 - Batch size: **1, confirmed on the photographed READY sheet**. Update after each example. The visible input and target sequence from RAND row 00021 is 8, 0, 3, 3, 6, 9, 4 (the first selected pair is 8, 8); the complete dataset, stopping criterion, and training results remain to be established.
 - Use at least two distinct inputs when the objective is to identify both \(w\) and \(b\). A single input-target pair does not specify both parameters uniquely.
@@ -23,7 +23,7 @@ Do not compute or record numerical parameter updates on Dave's behalf before he 
 For a batch \(B\) of \(m_B\) examples, use the same parameters for all batch gradients, average them, then update once:
 
 \[
-\theta_{t+1}=\theta_t-\frac{\eta}{m_B}\sum_{i\in B}\nabla_\theta\ell^i(\theta_t).
+\theta_{t+1}=\theta_t-\frac{\eta}{m_B}\sum_{s\in B}\nabla_\theta\ell[s;t].
 \]
 
 Batch size one evaluates the next example at the updated parameters; full-batch gradient descent uses all examples, and mini-batch lies in between. Random uniformly sampled gradients estimate the full empirical gradient without bias. Cyclic deterministic per-example updates can be described as incremental gradient descent; random example order makes the usual SGD terminology natural. Noise can help escape saddle points under assumptions (see [Daneshmand et al., 2018](https://proceedings.mlr.press/v80/daneshmand18a.html) and [Fang et al., 2019](https://proceedings.mlr.press/v99/fang19a.html)), but does not guarantee a global minimum. The first affine MSE objective is convex, so it makes a clean learning-rate experiment.
@@ -61,7 +61,7 @@ Its integral over the real line is one, its peak at zero is \(k/4\), and its mas
 \qquad
 \lim_{k\to\infty}\int_{\mathbb R}\sigma_k'(z)\varphi(z)\,dz=\varphi(0)
 \]
-for every smooth compactly supported test function \(\varphi\). This is distributional convergence, not pointwise convergence to an ordinary function. For finite \(k\), sigmoid derivatives become small far from the transition (saturation); the hard step itself has zero ordinary derivative away from zero and is not differentiable there. The Dirac delta is its distributional derivative, not an ordinary gradient for backpropagation.
+for every smooth compactly supported test function \(\varphi\). This is distributional convergence, not pointwise convergence to an ordinary function. For finite \(k\), sigmoid derivatives become small far from the transition (saturation); the hard step itself has zero ordinary derivative away from zero and is not differentiable at zero. The Dirac delta is its distributional derivative, not an ordinary gradient for backpropagation.
 
 Keep this as an optional tutorial extension, not a prerequisite for the first run.
 
@@ -82,6 +82,9 @@ Separate training-example labels \([s]\) and iteration arguments \((t)\) from te
 z^j_{(l)}[s;t]=w^j{}_{i\,(l)}(t)a^i_{(l-1)}[s;t]+b^j_{(l)}(t).
 \]
 Parameters are shared across examples. Example/iteration labels are not implicitly contracted. Use explicit example summation for aggregate cost. Dataset tensor axes can also be introduced later if useful.
+
+
+For any generic mathematical quantity \(Q\), regard \(Q:\mathcal I\to\mathcal V\) as an indexed family, with \(Q[s]\) its value for training example \(s\). If the quantity also varies with parameter-update iteration, use \(Q[s;t]\). The codomain \(\mathcal V\) may consist of scalars, vectors, matrices, tensors or other objects. \(Q\) is a generic placeholder, not a universal notation; \(W\) remains reserved for weights and \(\Omega\) may denote a probability sample space. The bracketed \(s\) and \(t\) are labels, not contracting tensor indices. For example \(r_j[s]r^j[s]\) contracts the output index \(j\) but not the example label \(s\).
 
 The trainable parameter collection is the ordered tuple
 \[
