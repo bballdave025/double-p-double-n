@@ -8,8 +8,8 @@ physical exercises.
 - [Framed equation](fully_annotated_affine.md) — deliberately displayed by itself.
 - [Standalone LaTeX source](fully_annotated_affine.tex) — for typesetting a
   vector PDF that can be enlarged without loss of resolution. Requires a
-  LaTeX installation with the \`standalone\` class and \`amsmath\`. Run
-  \`pdflatex fully_annotated_affine.tex\`.
+  LaTeX installation with the `standalone` class and `amsmath`. Run
+  `pdflatex fully_annotated_affine.tex`.
 
 ### Companion notation placard
 
