@@ -55,10 +55,17 @@ rather than committing screenshots of the phone interface and chat composer.
 The original screenshots remain source material; no numerical backward pass
 is performed here.
 
+## Smooth activations and their distributional limits
+
+- [Framed diagram](activation_limits_and_derivatives.md) — differentiation downward, steepness limits to the right.
+- [Standalone LaTeX source](activation_limits_and_derivatives.tex) — compile with a complete LaTeX installation using `pdflatex activation_limits_and_derivatives.tex`.
+
 ## Optional mathematical-physics excursions
 
 - [From Softplus to the Dirac delta](softplus_to_dirac_delta.md) — Dave's independent smooth-ReLU exploration, uniform approximation, Heaviside, delta sequences, wave packets, and saturation.
 - [The sigmoid in physics and Fourier space](sigmoid_in_physics.md) — hyperbolic functions, logistic ODE, Boltzmann and Fermi–Dirac weights, paramagnetism, softmax, Fourier transform and numerical stability.
 - [Vectors, covectors, and the neuron in bra–ket notation](vectors_covectors_and_bra_ket.md) — duality, geometric versus computational tensors, Dirac notation and the forward/reverse differentiation distinction.
 
-All three notes preserve the December 26, 2026 discussion as optional excursions, not prerequisites or worked solutions for the current physical experiment.
+- [Smooth ReLU alternatives and self-normalizing activations](smooth_relu_and_self_normalization.md) — follow-up on Swish/SiLU, GELU, SELU and stable activation moments, with original papers.
+
+These notes preserve the December 26, 2026 discussion as optional excursions, not prerequisites or worked solutions for the current physical experiment.
