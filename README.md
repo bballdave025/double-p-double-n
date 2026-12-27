@@ -85,6 +85,7 @@ The repository is intended to become a more accessible home for reviewed documen
 
 - [Context documents and continuation instructions](docs/context_documents/README.md) — how to preserve the project state across work sessions.
 - [Figuring out forward propagation, mathematically](docs/notes/figuring_out_forward_propagation_mathematically.md) — the first hand-worked forward pass through the physical one-neuron network.
+- [Tutorial reference index](docs/notes/tutorial_references.md) — original 2024 notebook sources, video guides ordered by architecture, notation references, and historical archive links.
 - [First training experiment and notation](docs/notes/first_training_experiment.md) — the experimental setup, notation, and optional teaching extensions.
 - [RAND random-digit sampling](docs/notes/random_digit_sampling.md) — historical procedures and mathematical exploration of sampling.
 - Future context documents will record decisions, source provenance, unresolved questions, and immediate next steps.
