@@ -1,0 +1,17 @@
+\documentclass[border=20pt]{standalone}
+\usepackage{amsmath}
+% Compile with pdflatex in a complete LaTeX installation.
+% The output is vector artwork, suitable for enlargement.
+\begin{document}
+\setlength{\fboxsep}{15pt}
+\setlength{\fboxrule}{0.6pt}
+\(\displaystyle\boxed{
+\begin{array}{ccc}
+S_k(x)&\xrightarrow{\;k\to\infty\;}&\operatorname{ReLU}(x)\\[4pt]
+{\scriptstyle d/dx}\downarrow&&\downarrow{\scriptstyle d/dx}\\[4pt]
+\sigma_k(x)&\xrightarrow{\;k\to\infty\;}&H(x)\\[4pt]
+{\scriptstyle d/dx}\downarrow&&\downarrow{\scriptstyle d/dx}\\[4pt]
+\sigma_k'(x)&\xrightarrow[k\to\infty]{\;\mathcal D'\;}&\delta(x)
+\end{array}
+}\)
+\end{document}
