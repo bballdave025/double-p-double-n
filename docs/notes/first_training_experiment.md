@@ -11,7 +11,7 @@
 - Initialization: \(w=b=0\), from deliberately selected book-table RAND row 00031. See [random-digit sampling notes](random_digit_sampling.md) for historical provenance and the optional sampling-theory excursion.
 - Per-example loss: \(\ell^i=\tfrac12(\hat y^i-y^i)^2\); cost \(J=\frac1m\sum_i\ell^i\). Residual convention: prediction minus target.
 - Initial learning rate: **\(\eta=1\)**, deliberately chosen by Dave for pedagogical simplicity. This replaces the historical \(\eta=0.01\) as the initial choice for this experiment, not as a general recommendation.
-- Batch size: **not yet finalized**. Dave's initial preference was updating after every example; recommendation is to begin with that method and compare against full-batch updates later if worthwhile. Dataset, order, stopping criterion, and results remain to be established.
+- Batch size: **1, confirmed on the photographed READY sheet**. Update after each example. The visible input and target sequence from RAND row 00021 is 8, 0, 3, 3, 6, 9, 4 (the first selected pair is 8, 8); the complete dataset, stopping criterion, and training results remain to be established.
 - Use at least two distinct inputs when the objective is to identify both \(w\) and \(b\). A single input-target pair does not specify both parameters uniquely.
 
 Do not compute or record numerical parameter updates on Dave's behalf before he performs the first hand-worked run.
@@ -64,6 +64,52 @@ Its integral over the real line is one, its peak at zero is \(k/4\), and its mas
 for every smooth compactly supported test function \(\varphi\). This is distributional convergence, not pointwise convergence to an ordinary function. For finite \(k\), sigmoid derivatives become small far from the transition (saturation); the hard step itself has zero ordinary derivative away from zero and is not differentiable there. The Dirac delta is its distributional derivative, not an ordinary gradient for backpropagation.
 
 Keep this as an optional tutorial extension, not a prerequisite for the first run.
+
+### PPNN component indices, layer labels, and parameter space
+
+Dave confirmed the parenthesized subscript layer convention and prefers the structured ordered tuple of parameters, alongside its identification with a real parameter vector.
+
+Use \(a^i_{(0)}\equiv x^i_{(0)}\) for input, and
+\[
+z^j_{(l)}=w^j{}_{i\,(l)}a^i_{(l-1)}+b^j_{(l)},\qquad
+a^j_{(l)}=g_{(l)}(z^j_{(l)}),\qquad
+\hat y^j=a^j_{(L)}.
+\]
+The parenthesized layer label is not a tensor index. In the affine map \(i\) contracts once up and once down; \(j\) is free and occurs in every additive term. The bias is an output-space vector, not a quantity that must contract. Componentwise activation has no sum over \(j\); general nonlinear componentwise activations depend on the chosen neuron coordinates and need not be equivariant under arbitrary basis changes.
+
+Separate training-example labels \([s]\) and iteration arguments \((t)\) from tensor component indices. For example,
+\[
+z^j_{(l)}[s;t]=w^j{}_{i\,(l)}(t)a^i_{(l-1)}[s;t]+b^j_{(l)}(t).
+\]
+Parameters are shared across examples. Example/iteration labels are not implicitly contracted. Use explicit example summation for aggregate cost. Dataset tensor axes can also be introduced later if useful.
+
+The trainable parameter collection is the ordered tuple
+\[
+\theta=(W_{(1)},b_{(1)},\ldots,W_{(L)},b_{(L)})\in\Theta\cong\mathbb R^P,
+\]
+where \(P\) is the number of trainable scalar parameters (2 for the one-neuron experiment; 29 for 3-to-4-to-2-to-1). The direct sum of the constituent weight and bias spaces preserves the architecture's structure; flattening with a fixed ordering identifies the collection with a single vector in \(\mathbb R^P\). The unconstrained parameter space is a vector space and additive abelian group (and thus also a magma under addition); an individual \(\theta\) is an element of that space. No ring or field structure is required.
+
+### Free indices as a type check; residual metric and Mahalanobis distance
+
+Define \(r^j=\hat y^j-y^j\). In orthonormal Euclidean coordinates, lower the index with the metric \(\delta_{jk}\) (Kronecker delta):
+\[
+r_j=\delta_{jk}r^k,\qquad
+\ell=\tfrac12r_jr^j=\tfrac12\delta_{jk}r^jr^k.
+\]
+The lowered residual is a covector, a linear functional on the output vector space. Both vectors and covectors are vectors in their own respective spaces; the latter live in the dual. The metric identifies the space and its dual. There are no free component indices in the loss, hence it is a scalar. In general coordinates the Euclidean metric need not have identity-matrix components.
+
+Type-check examples: \(w^j{}_ix^i\) has free \(j\) (vector); \(r^jr^k\) has free \(j,k\) (outer-product tensor); \(r_jr^j\) and \(\delta_{jk}r^jr^k\) have no free indices (scalars). Index counting helps check expressions, with the transformation laws and spaces specified.
+
+For a fixed symmetric positive-definite metric \(G_{jk}\), a generalized quadratic loss is \(\ell_G=\tfrac12G_{jk}r^jr^k\). If \(G=\Sigma^{-1}\) for a positive-definite covariance matrix \(\Sigma\), the corresponding Mahalanobis distance between vectors \(u,v\) is
+\[
+d_M(u,v)=\sqrt{(u-v)^{\mathsf T}\Sigma^{-1}(u-v)}
+=\|\Sigma^{-1/2}(u-v)\|_2.
+\]
+It normalizes deviations by variance and accounts for correlation; it is Euclidean distance after whitening, or the square root of twice the corresponding quadratic loss. For diagonal covariance it reduces to the root sum of squared standardized deviations. Identity covariance gives ordinary Euclidean distance. Unlike the ordinary coordinate-wise Minkowski \(p\)-norm \(\|r\|_p=(\sum_j|r^j|^p)^{1/p}\) for \(p\ge1\), it can include cross terms, and is precisely an induced inner-product norm (a transformed \(p=2\) norm). Singular covariance requires care: a pseudoinverse may give only a seminorm unless restricted to the supported subspace. The Minkowski \(p\)-norm family should not be confused with the indefinite spacetime metric.
+
+For output covariance fixed and positive definite, the same quadratic loss is proportional to the negative log-likelihood of a Gaussian error model up to a parameter-independent additive constant (when the covariance is fixed). Optional connection to weighted/generalized least squares; not part of the first hand calculation.
+
+For example labels, \(\ell[s;t]\) is scalar in output space, and \(J(t)=m^{-1}\sum_s\ell[s;t]\). Batch size one gives \(J_B=\ell[s;t]\), not necessarily the whole-dataset cost.
 
 ### Proposed future exercises (not committed requirements)
 
