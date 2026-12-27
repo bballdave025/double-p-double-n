@@ -67,6 +67,8 @@ Keep this as an optional tutorial extension, not a prerequisite for the first ru
 
 ### PPNN component indices, layer labels, and parameter space
 
+For a display-only version of the first-layer equation and its notation key, see the [mathematical curiosities gallery](../mathematical_curiosities/README.md).
+
 Dave confirmed the parenthesized subscript layer convention and prefers the structured ordered tuple of parameters, alongside its identification with a real parameter vector.
 
 Use \(a^i_{(0)}\equiv x^i_{(0)}\) for input, and
