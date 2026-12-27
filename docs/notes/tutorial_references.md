@@ -111,12 +111,19 @@ are notebook leads; direct video resolution was unsuccessful during this pass.
 - OpenStax via LibreTexts, [14.5: The Chain Rule for Multivariable Functions](https://math.libretexts.org/Bookshelves/Calculus/Calculus_%28OpenStax%29/14%3A_Differentiation_of_Functions_of_Several_Variables/14.05%3A_The_Chain_Rule_for_Multivariable_Functions)
   (verified); [OpenStax version, Calculus Volume 3, §4.5](https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule).
   PDF pp.22–23, including generalized chain rule and implicit differentiation.
-  Historical archive prefix recorded: `https://web.archive.org/web/2024051500259/`
-  (timestamp transcription uncertain; consult original page).
+  Historical archive prefix recorded: `https://web.archive.org/web/20240515100259/`
+  (corrected after rechecking the handwritten page; replay not independently verified).
 - Wikipedia, [Chain rule](https://en.wikipedia.org/wiki/Chain_rule);
   [archived link recorded in PDF p.24](https://web.archive.org/web/20240604171240/https://en.wikipedia.org/wiki/Chain_rule)
   (archive not independently checked). PDF pp.24–25: dependent intermediate
   variables and nested compositions.
+
+## Wayback preservation
+
+The [Wayback archive queue](wayback_archive_queue.md) inventories explicit
+non-YouTube links across all four notebooks (94 PDF pages), preserves original
+URL variants and historical timestamps, and includes two supplementary named
+Wikipedia references and a handoff for future archival work.
 
 ## Maintenance
 
