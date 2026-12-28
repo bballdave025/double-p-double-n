@@ -58,6 +58,10 @@ $$
 Softplus, by contrast, approaches ReLU by integrating the smooth
 logistic gate, rather than multiplying it by $x$.
 
+For the tanh and sigmoid approximations to GELU, including a derivation
+of the local Taylor-matched cubic coefficient, see [The error function,
+tanh, and the GELU approximation](erf_tanh_gelu_taylor.md).
+
 ## SELU: a different motivation, self-normalization
 
 The scaled exponential linear unit is
