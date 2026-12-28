@@ -125,6 +125,8 @@ Keep these as tutorial branches, not reasons to postpone the next physical calcu
 
 ## Next step
 
+[Which way gets us closer?](which_way_gets_us_closer.md) picks up at the prediction box and follows the arrows back to the weight and bias.
+
 Dave will work the first backward pass himself, with an external tutorial/reference as desired. Preserve parameter values unchanged until he has calculated and recorded the update. Then document his actual calculation and the following forward pass. No additional diagram polishing is needed first.
 
 Q&R: back on the trunk, out of the branches.
