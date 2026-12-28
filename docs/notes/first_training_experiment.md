@@ -3,6 +3,8 @@
 **Checkpoint:** 2026-12-26 (Mountain Time)  
 **Follow-up from 2026-12-27** · The [forward pass](figuring_out_forward_propagation_mathematically.md), [direction arrows](which_way_gets_us_closer.md) and [symbolic backward pass](figuring_out_backpropagation_mathematically.md) are documented. The walkthrough stops before numerical updates.
 
+**Next experiment** · [What if we wait until we’ve seen all eight?](experimental_progression.md) follows the RAND sequence one example at a time, then compares a full batch before introducing an adjustable learning rate.
+
 ## First-run choices
 
 - Architecture: one scalar input, one neuron, one scalar output.

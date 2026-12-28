@@ -159,3 +159,5 @@ Compare that last expression with the weight line on BP p. 2. The two routes agr
 > Because the network already tells us how its computation is organized. We can use that structure to **avoid repeated work**. At the highlighted neuron, combine the contributions from all the places that used its output. Reuse that combined sensitivity for every incoming connection.
 
 That is the idea behind reverse-mode automatic differentiation. Backpropagation applies it to the network. On the laminated sheets, a quantity written once stays where the next calculation can find it.
+
+**Next** · [What if we wait until we’ve seen all eight?](experimental_progression.md) Keep the update rule on the sheets and try the RAND examples one at a time.

@@ -6,6 +6,8 @@ Leave the [completed forward pass](figuring_out_forward_propagation_mathematical
 
 > Which way would $w$ and $b$ need to go, more positive or more negative, for our prediction to **get closer** to the target?
 
+[Print the arrow worksheet](../worksheets/PPNN-arrow-practice.pdf) to try this away from the laminated sheets. The first arrow is in place. Fill in the remaining boxes before reading on.
+
 ## Start at the right end of the table
 
 Dave got as far as “We are 8 too small” and realized he could start drawing the arrows himself. The prediction is below the target. So the first arrow is $a\uparrow$.

@@ -87,6 +87,8 @@ The repository is intended to become a more accessible home for reviewed documen
 - [Figuring out forward propagation, mathematically](docs/notes/figuring_out_forward_propagation_mathematically.md) — the first hand-worked forward pass through the physical one-neuron network.
 - [Which way gets us closer?](docs/notes/which_way_gets_us_closer.md) — from arrows on the laminated sheets to the first question about partial derivatives.
 - [Figuring out backpropagation, mathematically](docs/notes/figuring_out_backpropagation_mathematically.md) — BP pp. 0–4, the direct check on “A final Math & Notes” and how backpropagation avoids repeated work.
+- [What if we wait until we’ve seen all eight?](docs/notes/experimental_progression.md) — compare per-example and full-batch updates before adjusting the learning rate.
+- [Arrow worksheet](docs/worksheets/PPNN-arrow-practice.pdf) · [Offline bounce explorer](docs/interactive/PPNN-bounces.html) · [Linear plots](docs/images/PPNN-linear.png) · [Log plots](docs/images/PPNN-log.png)
 - [Mathematical curiosities](docs/mathematical_curiosities/README.md) — the nerdy gallery, beginning with the fully annotated affine operation.
 - [Tutorial reference index](docs/notes/tutorial_references.md) — original 2024 notebook sources, video guides ordered by architecture, notation references, and historical archive links.
 - [First training experiment and notation](docs/notes/first_training_experiment.md) — the experimental setup, notation, and optional teaching extensions.

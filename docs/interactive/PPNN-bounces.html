@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bouncing up the loss parabola · Paper–Pencil Neural Networks</title>
+<style>
+*{box-sizing:border-box}body{background:#edf1f2;color:#142e3d;font:16px Arial,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:10px}section,aside{background:white;margin-bottom:16px;border-radius:10px;overflow:hidden}svg{display:block;width:100%;font-family:Arial,sans-serif}aside{padding:20px 28px}h2{margin:0 0 8px;font-size:21px}p{line-height:1.5;margin:6px 0}button{color:#183648;background:#fff;cursor:pointer;border:1px solid #b1c5cd;padding:10px 12px;border-radius:6px;margin:6px 4px 6px 0;font:inherit}button[aria-pressed=true]{background:#164455;color:white}button:focus-visible,input:focus-visible{outline:3px solid #df8138}input{vertical-align:middle;accent-color:#007767;width: min(300px,55%)}label{display:block;margin-top:12px;font-weight:bold}#live{font-variant-numeric:tabular-nums;color:#00685f;margin-top:14px;font-weight:bold}.frame{overflow:auto}@media(max-width:740px){svg{min-width:745px}aside{padding:16px}}@media print{main{padding:0}body{background:white}aside{display:none}section{break-inside:avoid}#linear{break-after:page}svg{min-width:0}}
+</style>
+<main>
+<section class="frame" id="linear" aria-label="First two steps at learning rate one"></section>
+<aside>
+<h2>Try a different learning rate on the next plot</h2>
+<p>Each run starts with the same example and the same parameters. Both parameters move together. The two plots above stay at η = 1.</p>
+<div id="buttons"></div>
+<label>Updates shown &nbsp; <input id="steps" type="range" min="1" max="8" value="8"> <output id="count">8</output></label>
+<p id="live" aria-live="polite"></p>
+</aside>
+<section class="frame" id="log"></section>
+<aside><h2>Why the bounce changes</h2>
+<p>With x = y = 8 held fixed, the residual multiplier per update is q = 1 − 65η. The loss multiplier is q². A negative q switches sides. Its magnitude determines whether the miss shrinks, stays the same size or grows. At η = 1/65, the residual reaches zero in one update. Zero lies outside a logarithmic axis.</p>
+<p>The arrows connect discrete observations. No intermediate loss is measured along an arrow. The horizontal coordinate of the lower left plot is sign(r) log₁₀(1 + |r|), with tick labels in the original residual units.</p>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id),ink='#142e3d',teal='#00776c',red='#bd492d',gray='#506775',line='#d8e2e4',lite='#f0f6f6',white='#fff';
+const T=(x,y,s,size=18,weight=400,fill=ink,anchor='start')=>`<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${s}</text>`;
+const L=(x,y,X,Y,stroke=line,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${stroke}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const B=(x,y,w,h,fill=lite)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="8"/>`;
+const C=(x,y,r,color)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="#fff" stroke-width="2"/>`;
+const color=r=>r<0?teal:red;
+const dot=(x,y,t,r)=>C(x,y,15,color(r))+T(x,y+6,t,17,700,white,'middle');
+const path=(pts,stroke=gray,w=2.5)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const arrow=(a,b,cut=18)=>{let [x,y]=a,[X,Y]=b,d=Math.hypot(X-x,Y-y);if(d<cut*2+12)return '';let u=(X-x)/d,v=(Y-y)/d,e=X-cut*u,f=Y-cut*v;return L(x+cut*u,y+cut*v,e,f,gray,2,'7 5')+`<path d="M ${e} ${f} l ${-12*u-5*v} ${-12*v+5*u} l ${10*v} ${-10*u} Z" fill="${gray}"/>`};
+const F=n=>n.toLocaleString('en-US',{maximumSignificantDigits:12}).replace('-','−');
+const sup=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻').join('');
+const S=n=>{if(n===0)return '0';let k=Math.floor(Math.log10(Math.abs(n)));return k>=7||k< -3?(n<0?'−':'')+(Math.abs(n)/10**k).toFixed(3)+' × 10'+sup(k):F(Number(n.toPrecision(7)))};
+const make=(id,h,body,title)=>$(id).innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 ${h}" role="img" aria-label="${title}"><rect width="1080" height="${h}" fill="white"/>${body}</svg>`;
+function header(num,title,sub,tag){
+return T(36,39,'PPNN    /    '+num+'     •     ONE NEURON',16,700,teal)+T(1044,39,tag,17,700,gray,'end')+T(34,88,title,36,700)+T(36,122,sub,20,400,gray)+L(36,144,1044,144)}
+function linear(){
+let s=header('01','The first two bounces up the loss parabola','Each arrow joins two observations. Both axes zoom out for the second bounce.','x = y = 8     ·     η = 1     ·     J = ½r²');
+s+=L(540,165,540,564);
+for(let k=0;k<2;k++){
+let x=36+518*k,a=k?512:-8,b=k?-32768:512,top=k?600000000:150000,lim=k?36500:570,step=k?16384:256;
+let X=r=>x+274+202*r/lim,Y=j=>493-258*j/top;
+s+=T(x,181,'Update '+(k+1)+'   ·   r = '+F(a)+'  →  '+(b>0?'+':'')+F(b),23,700)+T(x,215,'Loss J',16,700,gray);
+for(let i=0;i<=3;i++){let j=i*top/3;s+=L(X(-lim),Y(j),X(lim),Y(j),i?line:gray,1.2)+T(X(-lim)-9,Y(j)+5,k&&i?j/1e6+'M':F(j),16,400,gray,'end')}
+s+=L(X(0),Y(top),X(0),Y(0),'#a7b6bb',1.4,'4 5');
+for(let i=-2;i<=2;i++)s+=T(X(i*step),522,F(i*step),16,400,gray,'middle');
+s+=T(X(0),552,'Signed residual  r = ŷ − y',18,600,ink,'middle');
+let R=Math.sqrt(2*top);s+=path(Array.from({length:201},(_,i)=>{let r=R*(i/100-1);return [X(r),Y(r*r/2)]}),ink,3);
+let p=[X(a),Y(a*a/2)],q=[X(b),Y(b*b/2)];s+=arrow(p,q)+dot(...p,k,a)+dot(...q,k+1,b);
+s+=T(q[0]+(k?23:-23),q[1]+5,'J = '+F(b*b/2),19,700,color(b),k?'start':'end')
+s+=T(p[0]+(k?9:-9),p[1]-99,'J = '+F(a*a/2),18,700,color(a),k?'start':'end')+L(p[0],p[1]-90,p[0],p[1]-18,color(a),1.6)
+}
+s+=B(35,581,1010,62)+T(55,619,'Point 1 is the same landing in both panels. Its loss is ½ × 512² = 131,072.',21,700);
+make('linear',665,s,'The residual goes from minus eight to 512 and then to minus 32,768. Loss rises from 32 to 131,072 to 536,870,912.')}
+const settings=[['1',-64],['2/65',-1],['3/130',-0.5],['1/65',0],['1/130',0.5]];
+let idx=0;
+function logplot(){
+let [eta,q]=settings[idx],n=Number($('steps').value),rs=Array.from({length:n+1},(_,t)=>-8*q**t),js=rs.map(r=>r*r/2);
+$('count').value=n;$('live').textContent='After update '+n+'     ·     r = '+S(rs[n])+'     ·     J = '+S(js[n]);
+Array.from($('buttons').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===idx));
+let title=['The miss changes sides and grows','The miss changes sides at constant loss','The miss changes sides and shrinks','The first step reaches the minimum','The miss shrinks on the same side'][idx];
+let s=header('02',title,'Each update multiplies the signed residual by '+F(q)+' and the loss by '+F(q*q)+'.','x = y = 8     ·     η = '+eta+'     ·     '+n+' update'+(n===1?'':'s'));
+let left=102,right=652,mid=377,top=222,bot=586,low=idx===0?0:-4,high=idx===0?32:2,dy=idx===0?4:1;
+let X=r=>mid+Math.sign(r)*Math.log10(1+Math.abs(r))*(idx===0?16.65:248),Y=j=>bot-(bot-top)*(Math.log10(j)-low)/(high-low),U=t=>741+t*35;
+s+=T(36,181,'Loss J vs. signed residual',22,700)+T(722,181,'Loss J vs. update',22,700);
+s+=T(215,207,'Negative r',16,700,teal,'middle')+T(534,207,'Positive r',16,700,red,'middle')+T(875,207,'Same logarithmic y-axis',16,400,gray,'middle');
+for(let i=low;i<=high;i+=dy){let y=Y(10**i);s+=T(85,y+6,'10'+sup(i),18,400,gray,'end')+L(left,y,right,y)+L(724,y,1038,y)}
+s+=L(mid,top,mid,bot,'#99adb2',1.5,'4 5')+L(688,163,688,655);
+for(let sign of [-1,1]){
+let pts=Array.from({length:301},(_,i)=>{let j=10**(low+(high-low)*i/300),x=X(sign*Math.sqrt(2*j));return [x,Y(j)]}).filter(p=>p[0]>=left&&p[0]<=right);
+s+=path(pts,'#95aab0',3.3)}
+let ticks=idx===0?[-16,-12,-8,-4,0,4,8,12,16]:[-8,-3,-1,0,1,3,8];
+for(let k of ticks){let v=idx===0&&k?Math.sign(k)*10**Math.abs(k):k;s+=T(X(v),613,idx===0&&k?(k<0?'−':'')+'10'+sup(Math.abs(k)):F(k),16,400,gray,'middle')}
+for(let t=0;t<=8;t++)s+=T(U(t),613,t,16,400,gray,'middle');
+let pts=rs.map((r,i)=>[X(r),Y(js[i])]).filter(p=>Number.isFinite(p[1])),trace=pts.map((p,t)=>[U(t),p[1]]);
+for(let i=1;i<pts.length;i++)s+=arrow(pts[i-1],pts[i]);
+s+=path(trace,ink,2.6);
+pts.forEach(([x,y],t)=>{s+=idx===0?dot(x,y,t,rs[t]):C(x,y,7,color(rs[t]));s+=C(...trace[t],7,color(rs[t]))});
+s+=T(mid,646,'Signed residual r  ·  compressed scale',17,700,ink,'middle')+T(881,646,'Update t',17,700,ink,'middle');
+let cap=['Numbered points mark updates. The loss grows by a constant factor, so its log is a straight line.','The same two points repeat. The sign flips while the loss stays fixed.','The residual halves in magnitude and changes sign each time. The loss falls by a factor of four.','Only the start is visible. At zero loss there is no finite logarithm to plot.','The residual halves in magnitude each time. The loss falls by a factor of four.'][idx];
+s+=B(35,667,1010,82)+T(52,699,cap,18,600)+T(52,730,'Residual ticks show original units. Horizontal spacing uses sign(r) log₁₀(1 + |r|).',17,400,gray);
+make('log',770,s,title+'. '+cap)}
+linear();settings.forEach(([eta],i)=>{let btn=document.createElement('button');btn.textContent='η = '+eta;btn.onclick=()=>{idx=i;logplot()};$('buttons').append(btn)});$('steps').oninput=logplot;logplot()
+</script></html>
