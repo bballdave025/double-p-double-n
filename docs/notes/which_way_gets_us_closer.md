@@ -91,3 +91,48 @@ Leave the markers here. We have three different questions to carry into the hand
 3. Among equally small steps in the $(w,b)$ plane, what direction gives the steepest local decrease? How are we measuring step length?
 
 The numerical backward pass and the choice of how far to step belong to the next sheet.
+
+## How are we measuring step length?
+
+<details>
+<summary>Optional geometry note · The total differential, the metric and the gradient</summary>
+
+Dave’s joke about the two partial derivatives having the same numerator points to something they really do share. At a given point in the $(w,b)$ plane, there is **one total differential** of the cost $J$.
+
+$$
+dJ = \frac{\partial J}{\partial w}\,dw
+   + \frac{\partial J}{\partial b}\,db.
+$$
+
+That differential is a **covector**. Give it a displacement vector $v$ and it returns the first-order change in cost, $dJ(v)$. Feed it two different directions and the same covector can give two different answers.
+
+To compare *equally small* displacements, we need a way to measure length. In parameter coordinates $\theta=(w,b)$, a positive-definite metric $G$ gives the squared line element
+
+$$
+ds^2 = G_{\mu\nu}\,d\theta^\mu d\theta^\nu.
+$$
+
+In orthonormal Euclidean coordinates this reads
+
+$$
+ds^2 = \delta_{\mu\nu}\,d\theta^\mu d\theta^\nu
+     = dw^2 + db^2.
+$$
+
+Here $ds$ measures distance in parameter space. The $s$ in $[s]$ elsewhere on the sheets labels a training example.
+
+Keep the cost function, point and coordinates fixed. Change only the metric. The differential remains
+
+$$
+(dJ)_\nu = \partial_\nu J,
+$$
+
+but the gradient vector becomes
+
+$$
+\boxed{(\operatorname{grad}_G J)^\mu = G^{\mu\nu}\partial_\nu J}.
+$$
+
+**We have to raise the index.** The inverse metric $G^{\mu\nu}$ turns the covector into the vector satisfying $G(\operatorname{grad}_G J,v)=dJ(v)$ for every $v$. In orthonormal Euclidean coordinates the components look identical, so it is easy to miss that step.
+
+</details>
