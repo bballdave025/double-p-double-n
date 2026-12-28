@@ -59,6 +59,8 @@ Watch the sign of the residual as well as the height on the parabola. Can you fi
 
 Here amplification occurs across successive parameter updates. The neuron moves to steeper parts of the parabola and the gradients grow with the miss. This is **step-size instability**. The classic exploding-gradient mechanism involves repeated amplification along a long chain of derivatives within a backward pass.
 
+[One step to zero loss. What did the neuron learn?](one_step_to_zero_loss.md) The parameter-plane diagram connects the one-step fit and the two-point bounce to projection, reflection and the choice of metric.
+
 </details>
 
 [Experiment setup and notation](first_training_experiment.md) · [Printable arrow worksheet](../worksheets/PPNN-arrow-practice.pdf)
