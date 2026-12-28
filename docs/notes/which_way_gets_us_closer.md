@@ -90,7 +90,7 @@ Leave the markers here. We have three different questions to carry into the hand
 2. How sensitive is the result to each one?
 3. Among equally small steps in the $(w,b)$ plane, what direction gives the steepest local decrease? How are we measuring step length?
 
-The numerical backward pass and the choice of how far to step belong to the next sheet.
+Continue to [Figuring out backpropagation, mathematically](figuring_out_backpropagation_mathematically.md) for the symbolic pass. The choice of how far to step comes later.
 
 ## How are we measuring step length?
 

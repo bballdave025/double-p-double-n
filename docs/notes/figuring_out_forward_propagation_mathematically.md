@@ -2,7 +2,7 @@
 
 **Experiment:** PPNN 1 → 1, number-guesser / copy-input regression  
 **Checkpoint:** 2026-12-26 (Mountain Time)  
-**Status:** First documented forward pass complete; backward pass and parameter update not yet performed in this run.
+**At this checkpoint** the first forward pass was complete. The symbolic backward pass followed on the next set of sheets.
 
 This is an experiment note, not a continuation LN or a polished tutorial. The objective is to discover the arithmetic and the reasons behind neural-network conventions from the smallest possible physical network. The results below are Dave's own hand-worked values, transcribed from his photographs, not a simulated run.
 
@@ -127,6 +127,6 @@ Keep these as tutorial branches, not reasons to postpone the next physical calcu
 
 [Which way gets us closer?](which_way_gets_us_closer.md) picks up at the prediction box and follows the arrows back to the weight and bias.
 
-Dave will work the first backward pass himself, with an external tutorial/reference as desired. Preserve parameter values unchanged until he has calculated and recorded the update. Then document his actual calculation and the following forward pass. No additional diagram polishing is needed first.
+[Figuring out backpropagation, mathematically](figuring_out_backpropagation_mathematically.md) follows Dave’s symbolic work through BP pp. 0–4 and his direct check on “A final Math & Notes.”
 
 Q&R: back on the trunk, out of the branches.

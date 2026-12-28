@@ -1,7 +1,7 @@
 # First hand-worked PPNN experiment: identity regression
 
 **Checkpoint:** 2026-12-26 (Mountain Time)  
-**Status:** First hand-worked forward pass documented; backpropagation and parameter updates pending. See [Figuring out forward propagation, mathematically](figuring_out_forward_propagation_mathematically.md).
+**Follow-up from 2026-12-27** · The [forward pass](figuring_out_forward_propagation_mathematically.md), [direction arrows](which_way_gets_us_closer.md) and [symbolic backward pass](figuring_out_backpropagation_mathematically.md) are documented. The walkthrough stops before numerical updates.
 
 ## First-run choices
 

@@ -8,7 +8,7 @@ PPNN is an autodidactic and pedagogical project for **working through small neur
 
 ## Why paper and pencil?
 
-The point is not to compete with software on speed. It is to see what a neural network is doing, **one number at a time**, including forward propagation and, eventually, manually worked backpropagation. Physical, reusable parts let learners assemble and inspect a computation without immediately hiding it behind matrix notation or code.
+The point is not to compete with software on speed. It is to see what a neural network is doing, **one number at a time**, including forward propagation and manually worked backpropagation. Physical, reusable parts let learners assemble and inspect a computation without immediately hiding it behind matrix notation or code.
 
 The project has grown from handwritten notebooks into laminated working sheets, reusable connector pieces, and SVG versions of its visual symbols. The simple diagrams and the more detailed working sheets are intentionally different levels of abstraction.
 
@@ -86,6 +86,7 @@ The repository is intended to become a more accessible home for reviewed documen
 - [Context documents and continuation instructions](docs/context_documents/README.md) — how to preserve the project state across work sessions.
 - [Figuring out forward propagation, mathematically](docs/notes/figuring_out_forward_propagation_mathematically.md) — the first hand-worked forward pass through the physical one-neuron network.
 - [Which way gets us closer?](docs/notes/which_way_gets_us_closer.md) — from arrows on the laminated sheets to the first question about partial derivatives.
+- [Figuring out backpropagation, mathematically](docs/notes/figuring_out_backpropagation_mathematically.md) — BP pp. 0–4, the direct check on “A final Math & Notes” and how backpropagation avoids repeated work.
 - [Mathematical curiosities](docs/mathematical_curiosities/README.md) — the nerdy gallery, beginning with the fully annotated affine operation.
 - [Tutorial reference index](docs/notes/tutorial_references.md) — original 2024 notebook sources, video guides ordered by architecture, notation references, and historical archive links.
 - [First training experiment and notation](docs/notes/first_training_experiment.md) — the experimental setup, notation, and optional teaching extensions.
