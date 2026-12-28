@@ -68,4 +68,6 @@ is performed here.
 
 - [Smooth ReLU alternatives and self-normalizing activations](smooth_relu_and_self_normalization.md) — follow-up on Swish/SiLU, GELU, SELU and stable activation moments, with original papers.
 
+- [The error function, tanh, and the GELU approximation](erf_tanh_gelu_taylor.md) — Taylor matching, the published cubic coefficient, and the Swish approximation.
+
 These notes preserve the December 26, 2026 discussion as optional excursions, not prerequisites or worked solutions for the current physical experiment.
