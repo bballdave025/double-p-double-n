@@ -110,7 +110,12 @@ $$
 
 The final factor is where the two paths separate. Everything before it gives the same sensitivity at $z$.
 
-**About those physicist’s cancellation marks.** Dave crossed out factors on the sheet and marked them as one. Each mark has a reason. The singleton mean passes the loss through unchanged, the prediction copies the activation, and the activation copies the preactivation. The marks stand for evaluating local derivatives. The chain rule supplies the product, so we need no rule for cancelling partial derivative symbols like ordinary fractions. Two boxes happening to contain the same number would be insufficient evidence. In a branching diagram, every path that contributes to the cost must be accounted for.
+**About those physicist’s cancellation marks.** On page 3 of the quick partial notes, Dave marks two whole factors as one. The mean of a single loss gives $J=\ell$, so $\partial J/\partial\ell=1$. The prediction copies the activation, so $\partial\hat y/\partial a=1$. Two boxes happening to contain the same number would be insufficient evidence. Dave leaves $\partial a/\partial z$ in both lines so we can see where the choice of activation enters.
+
+> [!IMPORTANT]
+> **Leibniz notation makes the chain rule look like cancellation. The chain rule is what justifies the apparent cancellation.**
+>
+> When following a computational graph, multiply derivatives along each path and add the contributions from all paths.
 
 ## A final Math & Notes
 
@@ -159,5 +164,10 @@ Compare that last expression with the weight line on BP p. 2. The two routes agr
 > Because the network already tells us how its computation is organized. We can use that structure to **avoid repeated work**. At the highlighted neuron, combine the contributions from all the places that used its output. Reuse that combined sensitivity for every incoming connection.
 
 That is the idea behind reverse-mode automatic differentiation. Backpropagation applies it to the network. On the laminated sheets, a quantity written once stays where the next calculation can find it.
+
+> [!TIP]
+> **We derive once. We evaluate repeatedly.**
+>
+> Leave the formulas for $\partial J/\partial w$ and $\partial J/\partial b$ on the laminated sheet. On each pass, evaluate them using the current example and the current parameter values.
 
 **Next** · [What if we wait until we’ve seen all eight?](experimental_progression.md) Keep the update rule on the sheets and try the RAND examples one at a time.
