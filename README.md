@@ -83,6 +83,7 @@ The repository is intended to become a more accessible home for reviewed documen
 
 ## Documentation
 
+- [Where did the loss and cost go?](docs/notes/resnet/loss_cost_and_gradcam.ipynb) — a working PyTorch notebook on backpropagation and Grad-CAM, with notes on [feature maps](docs/notes/resnet/one_pixel_to_49.md) and [two-class comparisons](docs/notes/resnet/two_paths_two_classes.md). The examples use synthetic tensors.
 - [Context documents and continuation instructions](docs/context_documents/README.md) — how to preserve the project state across work sessions.
 - [Figuring out forward propagation, mathematically](docs/notes/figuring_out_forward_propagation_mathematically.md) — the first hand-worked forward pass through the physical one-neuron network.
 - [Which way gets us closer?](docs/notes/which_way_gets_us_closer.md) — from arrows on the laminated sheets to the first question about partial derivatives.
